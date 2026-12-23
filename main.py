@@ -44,6 +44,8 @@ def validate(line):
     assert line == line.strip(), "no padding"
     assert not line.startswith(('"', "'")), "no surrounding quotes"
     assert line.endswith("."), "one finished sentence"
+    assert line.isascii() and "  " not in line, "plain ASCII, single spaces"
+    assert '"' not in line, "no quote characters anywhere"
 
 
 def main():
