@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Sit With Your Choices.
 
-Writes one line: the excuse an elevator gives, in its own first-person
-voice, for stopping between floors. Pure standard library, deterministic,
-no network.
+One line, in the elevator's own first-person voice, explaining why it
+stopped between floors. Pure standard library, deterministic, no
+network, no input.
 
 Output: $MAKEFUN_OUTPUT_DIR/entry.txt, else /output/entry.txt if that
 directory exists, else ./entry.txt. Exactly one English line, at most
 160 characters, no surrounding quotes.
 
-Drafts considered (concrete petty detail first, punchline in the back
-half; generic "needed a break" lines were rejected):
+How the line was picked (specific repeat offender up front, petty
+grudge in the middle, punchline in the final clause; flat machine
+bookkeeping voice; generic "needed a break / taking a rest" lines
+rejected as interchangeable):
 
 1. "The woman in 6B keeps prying my doors open with her grocery cart,
     so between floors is the only place I can finish a thought."
@@ -20,8 +22,9 @@ half; generic "needed a break" lines were rejected):
     started yet; between floors, nobody can."
 4. "I stopped shy of 5 because Mrs. Alvarez on 5 dabs every button
     with a tissue first, and even I have limits."
-5. Winner below: a specific repeat offender, a machine's flat
-   bookkeeping voice, and the grudge lands in the final clause.
+5. Winner below: pressing every button is the most universal elevator
+   crime, "like he's defusing me" gives it a picture, and "sit with
+   his choices" lands the revenge without raising its voice.
 """
 
 LINE = (
@@ -35,12 +38,16 @@ MAX_CHARS = 160
 import os
 
 
-def main():
-    assert "\n" not in LINE, "entry must be exactly one line"
-    assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, max {MAX_CHARS}"
-    assert LINE == LINE.strip() and not LINE.startswith(('"', "'")), \
-        "no surrounding quotes or padding"
+def validate(line):
+    assert "\n" not in line, "entry must be exactly one line"
+    assert len(line) <= MAX_CHARS, f"entry is {len(line)} chars, max {MAX_CHARS}"
+    assert line == line.strip(), "no padding"
+    assert not line.startswith(('"', "'")), "no surrounding quotes"
+    assert line.endswith("."), "one finished sentence"
 
+
+def main():
+    validate(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
         "/output" if os.path.isdir("/output") else ".")
     os.makedirs(out_dir, exist_ok=True)
